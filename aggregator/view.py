@@ -10,7 +10,7 @@ from typing import Optional
 
 from utils import to_iso
 
-from .store import RecordStore, StoredEntry
+from record import RecordStore, StoredEntry
 
 # Chart colours: categorical series in a fixed order, and reserved status colours.
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
