@@ -1,9 +1,11 @@
 # aggregator
 
-The aggregator owns the **Operations Record**: the database, the code that writes to it,
-and the code that reads from it. Everything else in this repository goes through it:
-the synthetic device writes through it, and the GUI (and later the agent's tools) read
-through it. It is the only folder that contains SQL.
+The aggregator builds direct links between Record entries and renders the Record for people.
+The **Operations Record** itself (the database, the code that writes to it and the code that
+reads from it) moved to the [`record`](https://github.com/operations-orchestra/record)
+repository on 4 December 2026 (summarizer-text plan, Q22): `record/store.py` is the only
+module that contains SQL. The design notes below about the store, its tables and its choices
+still hold; they now describe `record/store.py` and `record/schema.sql`.
 
 > The Record here is filled by a synthetic generator (`example_device/`), not by real
 > sources. The aggregator itself does not know or care; it would accept entries from a
@@ -13,13 +15,12 @@ through it. It is the only folder that contains SQL.
 
 | File | What it is |
 |---|---|
-| `schema.sql` | The eight tables, in portable SQL |
-| `store.py` | `RecordStore`: the write API, the as-of read API, and inspection helpers |
-| `schema_doc.py` | What every table and column means, for people (shown by the GUI's Tables page) |
+| `linker.py` | The direct-link builder (skeleton) |
 | `view.py` | Terminal and PNG views: `orchestra info`, `show`, `plot` |
 
-The entry envelope itself (`Entry`) is defined in `utils/entry.py`, because producers that
-never touch the database need it too.
+In `record`: `schema.sql` (the tables, in portable SQL), `store.py` (`RecordStore`: the write
+API, the as-of read API, and inspection helpers), `schema_doc.py` (what every table and column
+means, shown by the GUI's Tables page) and `entry.py` (the entry envelope, `Entry`).
 
 ## What has been done
 
@@ -41,7 +42,7 @@ nothing the Record learned later: `entries`, `count_entries`, `get_entry`, `stat
 `incident_entries_seen`, `incident_step_times`, `next_known_at`, `became_known`) return
 times or a frame, never later content.
 
-**Tested** in `tests/test_store.py`, `tests/test_as_of.py`, and through the GUI's service in
+**Tested** in `record/tests/test_store.py`, `example-device/tests/test_as_of.py`, and through the GUI's service in
 `tests/test_viewer.py`.
 
 ## Choices, and why

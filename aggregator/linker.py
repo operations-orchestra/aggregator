@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from .store import RecordStore
+from record import RecordStore
 
 STATUS = "skeleton"
 ROLE = "Links entries about the same part at the same time; context, not cause."
